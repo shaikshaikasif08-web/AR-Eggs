@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AR Eggs – Fresh Eggs, Delivered to Your Doorstep</title>
+<meta name="claude:search" content="AR Eggs is a fresh egg selling and home delivery website. Customers book full egg trays through WhatsApp or order single eggs (minimum 12) with a live total. Bright white, yellow and light orange design; includes an owner-only admin dashboard for price, minimum quantity, images and orders.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#fffdf7;--card:#fff;--ink:#2b2416;--mute:#6b6350;--y:#ffc72c;--o:#ff9f43;--lo:#fff1dc;--ly:#fff6cf;--line:#f1e4c3;--wa:#25d366}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17140d;--card:#221d12;--ink:#f6efdc;--mute:#b9ae92;--lo:#2d2414;--ly:#2a2410;--line:#3a3220}}
+:root[data-theme="dark"]{--bg:#17140d;--card:#221d12;--ink:#f6efdc;--mute:#b9ae92;--lo:#2d2414;--ly:#2a2410;--line:#3a3220}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:1100px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:21px;text-decoration:none;color:var(--ink)}
+.logo b{color:var(--o)}
+nav{display:flex;gap:18px;align-items:center}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+@media(max-width:700px){nav a.h{display:none}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;border-radius:999px;padding:13px 24px;font-weight:700;font-size:16px;font-family:inherit;text-decoration:none;background:linear-gradient(135deg,var(--y),var(--o));color:#2b2416;box-shadow:0 6px 16px rgba(255,159,67,.3)}
+.btn.wa{background:var(--wa);color:#fff;box-shadow:0 6px 16px rgba(37,211,102,.3)}
+.btn.ghost{background:var(--card);border:2px solid var(--y);box-shadow:none;color:var(--ink)}
+.btn.sm{padding:8px 14px;font-size:14px}
+.hero{background:linear-gradient(160deg,var(--ly),var(--lo));padding:44px 0}
+.hero .w{display:grid;gap:28px;align-items:center;grid-template-columns:1.1fr .9fr}
+@media(max-width:800px){.hero .w{grid-template-columns:1fr;text-align:center}.hero .cta{justify-content:center}}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.1;margin:0 0 14px}
+h1 span{color:var(--o)}
+.hero p{color:var(--mute);font-size:18px;margin:0 0 22px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+section{padding:54px 0}
+h2{font-size:clamp(26px,4vw,36px);margin:0 0 8px;text-align:center}
+.sub{text-align:center;color:var(--mute);margin:0 auto 32px;max-width:560px}
+.grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 8px 24px rgba(255,159,67,.1)}
+.pimg{background:var(--ly);border-radius:16px;height:230px;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:14px}
+.pimg svg,.pimg img{max-height:100%;max-width:100%;object-fit:cover}
+.pimg img{width:100%;height:100%}
+h3{margin:0 0 6px;font-size:22px}
+.price{font-size:26px;font-weight:800;color:var(--o)}
+.price small{font-size:14px;color:var(--mute);font-weight:600}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--y);border-color:var(--y)}
+.stp{display:flex;align-items:center;gap:10px}
+.stp button{width:42px;height:42px;border-radius:50%;border:2px solid var(--y);background:var(--card);color:var(--ink);font-size:22px;cursor:pointer}
+.stp input{text-align:center;font-weight:700;max-width:90px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.chip{border:1.5px solid var(--y);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 14px;cursor:pointer;font-weight:600;font-size:14px;font-family:inherit}
+.chip.on{background:var(--y);color:#2b2416}
+.tot{background:var(--ly);border-radius:12px;padding:10px 14px;margin:14px 0;display:flex;justify-content:space-between;font-weight:700}
+.err{color:#d6361f;font-size:14px;margin:8px 0 0;min-height:1em}
+.note{font-size:13px;color:var(--mute);margin:8px 0 0}
+.hid{display:none}
+.feat{text-align:center}
+.feat .ic{width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,var(--y),var(--o));display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 10px}
+.alt{background:var(--lo)}
+.steps{counter-reset:s;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.step{background:var(--card);border-radius:18px;padding:18px;border:1px solid var(--line);position:relative}
+.step:before{counter-increment:s;content:counter(s);display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--y);color:#2b2416;font-weight:800;align-items:center;justify-content:center;margin-bottom:8px}
+footer{background:#2b2416;color:#f6efdc;padding:30px 0;text-align:center}
+footer a{color:var(--y)}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;width:58px;height:58px;border-radius:50%;background:var(--wa);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.fab svg{width:32px;height:32px;fill:#fff}
+.call{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30}
+#admin{padding:30px 0;background:var(--bg)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+.scr{overflow-x:auto}
+.two{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+</style>
+</head>
+<body>
+<script type="application/json" id="state">{"price":8,"min":12,"trayImg":"","eggImg":""}</script>
+
+<header><div class="w">
+<a class="logo" href="#top"><svg width="34" height="34" viewBox="0 0 64 64"><ellipse cx="32" cy="36" rx="20" ry="25" fill="#ffc72c"/><ellipse cx="25" cy="26" rx="6" ry="9" fill="#fff" opacity=".5"/></svg>AR <b>Eggs</b></a>
+<nav><a class="h" href="#products">Products</a><a class="h" href="#why">Why Us</a><a class="h" href="#contact">Contact</a><a class="btn sm" href="tel:+919182343815">📞 Call Now</a></nav>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="w">
+<div>
+<h1>Fresh Eggs, <span>Delivered to Your Doorstep!</span></h1>
+<p>Farm-fresh eggs from AR Eggs, carefully packed and brought home to you. Order in a minute on WhatsApp.</p>
+<div class="cta"><a class="btn" href="#products">Order Now</a><a class="btn wa" id="heroWa" href="#" target="_blank" rel="noopener">WhatsApp Us</a></div>
+</div>
+<div class="pimg" style="height:300px;background:transparent" id="heroImg"></div>
+</div></div>
+
+<section id="products"><div class="w">
+<h2>Our Products</h2><p class="sub">Two simple ways to order fresh eggs. Choose what suits you.</p>
+<div class="grid">
+<div class="card">
+<div class="pimg" id="trayImg"></div>
+<h3>Fresh Eggs – Full Tray</h3>
+<p class="note" style="margin:0 0 12px">Rates change daily. Send a booking request and we will confirm today’s rate on WhatsApp.</p>
+<button class="btn" id="trayOpen" style="width:100%">Book Now – Get Price on WhatsApp</button>
+<div id="trayForm" class="hid">
+<label>Number of trays</label>
+<div class="stp"><button type="button" id="tm">−</button><input id="tq" type="number" min="1" value="1" inputmode="numeric"><button type="button" id="tp">+</button></div>
+<label for="tn">Your name</label><input id="tn" autocomplete="name">
+<label for="tph">Mobile number</label><input id="tph" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10-digit number">
+<label for="ta">Delivery address</label><textarea id="ta" rows="3" autocomplete="street-address" placeholder="Enter your address or use current location"></textarea>
+<button type="button" class="btn ghost sm" id="tloc" style="margin-top:8px">📍 Use My Current Location</button>
+<p class="note" id="tlocmsg">You can also enter your address manually.</p>
+<p class="err" id="te"></p>
+<button class="btn wa" id="tsend" style="width:100%">Send Booking Request</button>
+<p class="note">WhatsApp opens with your request filled in. We will call you, confirm the day’s rate and any delivery charges, then confirm your order.</p>
+</div>
+</div>
+<div class="card">
+<div class="pimg" id="eggImg"></div>
+<h3>Fresh Single Eggs</h3>
+<div class="price"><span id="pr"></span> <small>per egg · minimum <span id="mn"></span> eggs</small></div>
+<label>Quantity (eggs)</label>
+<div class="stp"><button type="button" id="sm">−</button><input id="sq" type="number" inputmode="numeric"><button type="button" id="sp">+</button></div>
+<div class="chips" id="chips"></div>
+<div class="tot"><span>Total</span><span id="tot"></span></div>
+<label for="sn">Your name</label><input id="sn" autocomplete="name">
+<label for="sph">Mobile number</label><input id="sph" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10-digit number">
+<label for="sa">Delivery address</label><textarea id="sa" rows="3" autocomplete="street-address" placeholder="Enter your address or use current location"></textarea>
+<button type="button" class="btn ghost sm" id="sloc" style="margin-top:8px">📍 Use My Current Location</button>
+<p class="note" id="slocmsg">You can also enter your address manually.</p>
+<p class="err" id="se"></p>
+<button class="btn wa" id="ssend" style="width:100%">Order on WhatsApp</button>
+<p class="note">Delivery charges, if any, are confirmed on WhatsApp. Payment is settled directly with us.</p>
+</div>
+</div></div></section>
+
+<section id="why" class="alt"><div class="w">
+<h2>Why Choose AR Eggs?</h2><p class="sub">Simple, honest and dependable, every single day.</p>
+<div class="grid">
+<div class="feat"><div class="ic">🥚</div><h3>Always Fresh</h3><p>Fresh stock, packed carefully so every egg reaches you in good condition.</p></div>
+<div class="feat"><div class="ic">🚚</div><h3>Home Delivery</h3><p>Eggs delivered right to your doorstep, no market trips needed.</p></div>
+<div class="feat"><div class="ic">🤝</div><h3>Fair &amp; Transparent</h3><p>Clear single-egg pricing, and daily tray rates confirmed personally.</p></div>
+<div class="feat"><div class="ic">💬</div><h3>Easy Ordering</h3><p>Order with a quick WhatsApp message. No accounts, no hassle.</p></div>
+</div></div></section>
+
+<section id="quality"><div class="w">
+<h2>Freshness &amp; Quality</h2><p class="sub">We handle every batch with care, from collection to your kitchen.</p>
+<div class="grid">
+<div class="card feat"><h3>Selected &amp; Checked</h3><p>Eggs are checked before packing so you get clean, sound eggs.</p></div>
+<div class="card feat"><h3>Safe Packing</h3><p>Sturdy trays and careful handling reduce breakage in transit.</p></div>
+<div class="card feat"><h3>Quick Delivery</h3><p>Shorter time from supply to your door keeps eggs fresh.</p></div>
+</div></div></section>
+
+<section class="alt"><div class="w">
+<h2>Easy WhatsApp Ordering</h2><p class="sub">Four quick steps from choosing to doorstep.</p>
+<div class="steps">
+<div class="step"><b>Choose</b><br>Pick trays or a number of single eggs.</div>
+<div class="step"><b>Fill details</b><br>Enter your name, mobile and address.</div>
+<div class="step"><b>Send on WhatsApp</b><br>Your request opens ready to send.</div>
+<div class="step"><b>We confirm</b><br>We call, confirm rate &amp; delivery, and deliver.</div>
+</div></div></section>
+
+<section id="contact"><div class="w">
+<h2>Contact Us</h2><p class="sub">Questions or bulk needs? We’re happy to help.</p>
+<div class="grid" style="max-width:700px;margin:auto">
+<div class="card feat"><h3>📞 Call</h3><p>9182343815</p><a class="btn" href="tel:+919182343815">Call Now</a></div>
+<div class="card feat"><h3>💬 WhatsApp</h3><p>9182343815</p><a class="btn wa wal" href="#" target="_blank" rel="noopener">WhatsApp Order</a></div>
+</div></div></section>
+</main>
+
+<section id="admin" class="hid"><div class="w">
+<h2 style="text-align:left">Admin Dashboard</h2>
+<p class="note">Only you (the page owner) can see this. Settings update the public site when you press Save.</p>
+<div class="card" style="margin:14px 0">
+<h3>Site settings</h3>
+<div class="two">
+<div><label for="ap">Single egg price (₹ per egg)</label><input id="ap" type="number" min="0" step="0.25"></div>
+<div><label for="am">Minimum single-egg order</label><input id="am" type="number" min="1" step="1"></div>
+<div><label for="at">Egg tray image</label><input id="at" type="file" accept="image/*"></div>
+<div><label for="ae">Single egg image</label><input id="ae" type="file" accept="image/*"></div>
+</div>
+<p class="note" id="aimg"></p>
+<button class="btn" id="asave" style="margin-top:12px">Save &amp; Publish</button> <button class="btn ghost" id="areset" style="margin-top:12px">Use default images</button>
+<p class="err" id="amsg"></p>
+</div>
+<div class="card" style="margin:14px 0">
+<h3>Orders &amp; booking requests</h3>
+<p class="note">Requests made from the site appear here when stored. Add any order you receive on WhatsApp so everything is in one place.</p>
+<div class="scr"><table><thead><tr><th>Date</th><th>Customer</th><th>Mobile</th><th>Address</th><th>Order</th><th>Status</th><th></th></tr></thead><tbody id="orows"></tbody></table></div>
+<p class="note" id="oempty"></p>
+<h3 style="margin-top:20px">Add order</h3>
+<div class="two">
+<div><label for="on">Name</label><input id="on"></div>
+<div><label for="op">Mobile</label><input id="op" type="tel"></div>
+<div><label for="oa">Address</label><input id="oa"></div>
+<div><label for="od">Order (e.g. 2 trays / 30 eggs)</label><input id="od"></div>
+</div>
+<button class="btn sm" id="oadd" style="margin-top:12px">Add order</button>
+</div>
+</div></section>
+
+<footer><div class="w">
+<div class="logo" style="justify-content:center;color:#fff">AR <b>Eggs</b></div>
+<p>Fresh Eggs, Delivered to Your Doorstep!</p>
+<p>📞 Mobile: <a href="tel:+919182343815">9182343815</a> · 💬 WhatsApp: <a class="wal" href="#" target="_blank" rel="noopener">9182343815</a></p>
+<p style="font-size:13px;opacity:.7">© AR Eggs. All rights reserved. <a href="#admin" id="adminLink" class="hid">Admin</a></p>
+</div></footer>
+
+<a class="btn call sm hid" id="callFab" href="tel:+919182343815">📞 Call</a>
+<a class="fab wal" href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.4 8.6 3.4 15.5c0 2.3.6 4.4 1.7 6.3L3 29l7.4-2a12.600 12.600 0 0 0 5.600 1.300C23 28.300 28.600 22.700 28.600 15.700 28.600 8.600 23 3 16 3zm6.600 17.700c-.3.800-1.700 1.500-2.300 1.600-.6.100-1.300.100-2.100-.100-.5-.200-1.100-.400-1.900-.800-3.300-1.400-5.400-4.700-5.600-4.900-.2-.2-1.300-1.700-1.300-3.200s.8-2.300 1.100-2.600c.3-.3.600-.4.800-.4h.6c.2 0 .5-.1.700.5.300.6.900 2.200 1 2.400.1.200.1.400 0 .6-.1.200-.2.400-.4.600l-.5.600c-.2.200-.4.400-.2.800.2.400 1 1.600 2.100 2.600 1.400 1.200 2.600 1.600 3 1.800.4.200.6.200.8-.1.200-.3 1-1.100 1.300-1.500.3-.4.500-.300.900-.200.400.1 2.300 1.100 2.700 1.300.4.200.6.300.7.400.1.200.1.800-.2 1.600z"/></svg></a>
+
+<script>
+(function(){
+const SRC='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+const WA='919182343815';
+const $=s=>document.querySelector(s);
+const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let st={price:8,min:12,trayImg:'',eggImg:''};
+try{st=Object.assign(st,JSON.parse($('#state').textContent))}catch(e){}
+const okUrl=u=>typeof u==='string'&&u.indexOf('/_blob/')===0;
+const waLink=t=>'https://wa.me/'+WA+(t?'?text='+encodeURIComponent(t):'');
+const inr=n=>'₹'+(Math.round(n*100)/100).toLocaleString('en-IN');
+
+const TRAY='<svg viewBox="0 0 300 220" width="300" height="220"><path d="M20 120 L280 120 L262 200 L38 200Z" fill="#c9a979"/><path d="M20 120 L280 120 L274 142 L26 142Z" fill="#b39063"/>'+
+(()=>{let s='';for(let r=0;r<3;r++)for(let c=0;c<6;c++){const x=52+c*38+(r%2)*10,y=98+r*26;s+='<ellipse cx="'+x+'" cy="'+(y+(r*6))+'" rx="17" ry="22" fill="#f7e3c0"/><ellipse cx="'+(x-5)+'" cy="'+(y-6+r*6)+'" rx="5" ry="8" fill="#fff" opacity=".55"/>'}return s})()+
+'<path d="M30 150 L270 150 L262 200 L38 200Z" fill="#c9a979" opacity=".92"/></svg>';
+const EGG='<svg viewBox="0 0 200 220" width="190" height="210"><ellipse cx="100" cy="200" rx="60" ry="9" fill="#000" opacity=".12"/><path d="M100 14C62 14 34 84 34 130c0 40 29 68 66 68s66-28 66-68c0-46-28-116-66-116z" fill="#f7e3c0" stroke="#e6c993" stroke-width="3"/><ellipse cx="72" cy="86" rx="12" ry="24" fill="#fff" opacity=".6" transform="rotate(-18 72 86)"/></svg>';
+function paint(){
+ $('#trayImg').innerHTML=okUrl(st.trayImg)?'<img alt="Fresh egg tray" src="'+esc(st.trayImg)+'">':TRAY;
+ $('#eggImg').innerHTML=okUrl(st.eggImg)?'<img alt="Fresh egg" src="'+esc(st.eggImg)+'">':EGG;
+ $('#heroImg').innerHTML=okUrl(st.trayImg)?'<img alt="Fresh eggs" style="border-radius:24px" src="'+esc(st.trayImg)+'">':TRAY;
+ $('#pr').textContent=inr(st.price);$('#mn').textContent=st.min;
+ const q=$('#sq');q.min=st.min;if(!q.value||+q.value<st.min)q.value=st.min;
+ const base=[12,15,18,24,30,36,60,120],ch=base.filter(n=>n>=st.min);if(!ch.length||ch[0]!==st.min)ch.unshift(st.min);
+ $('#chips').innerHTML=ch.slice(0,7).map(n=>'<button type="button" class="chip" data-n="'+n+'">'+n+'</button>').join('');
+ tot();
+}
+function tot(){const q=Math.floor(+$('#sq').value)||0;$('#tot').textContent=inr(q*st.price);
+ document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',+c.dataset.n===q))}
+document.querySelectorAll('.wal,#heroWa').forEach(a=>a.href=waLink('Hello AR Eggs! I would like to place an order.'));
+$('#callFab').classList.remove('hid');
+$('#chips').onclick=e=>{const n=e.target.dataset&&e.target.dataset.n;if(n){$('#sq').value=n;tot()}};
+$('#sq').oninput=tot;
+$('#sp').onclick=()=>{$('#sq').value=(Math.floor(+$('#sq').value)||st.min)+3;tot()};
+$('#sm').onclick=()=>{$('#sq').value=Math.max(st.min,(Math.floor(+$('#sq').value)||st.min)-3);tot()};
+$('#tp').onclick=()=>{$('#tq').value=(Math.floor(+$('#tq').value)||0)+1};
+$('#tm').onclick=()=>{$('#tq').value=Math.max(1,(Math.floor(+$('#tq').value)||2)-1)};
+$('#trayOpen').onclick=()=>{$('#trayForm').classList.remove('hid');$('#trayOpen').classList.add('hid');$('#tn').focus()};
+
+function phone(v){let d=String(v).replace(/\D/g,'');if(d.length===12&&d.slice(0,2)==='91')d=d.slice(2);return /^[6-9]\d{9}$/.test(d)?d:null}
+let db=null;
+function save(o){if(!db)return;try{db.collection('orders').doc('o'+Date.now()+Math.random().toString(36).slice(2,6)).set(Object.assign({created:new Date().toISOString(),status:'New',source:'Website'},o)).catch(()=>{})}catch(e){}}
+function go(msg){const a=document.createElement('a');a.href=waLink(msg);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
+function check(n,p,a,err){const name=n.value.trim(),ph=phone(p.value),ad=a.value.trim();
+ if(!name){err.textContent='Please enter your name.';n.focus();return null}
+ if(!ph){err.textContent='Please enter a valid 10-digit mobile number.';p.focus();return null}
+ if(ad.length<8 && !(a.id==='ta'?trayMapLink:singleMapLink)){err.textContent='Please enter your full delivery address or use current location.';a.focus();return null}
+ err.textContent='';return{name,ph,ad}}
+
+ let trayMapLink='',singleMapLink='';
+ function useCurrentLocation(which){
+  const btn=which==='tray'?$('#tloc'):$('#sloc');
+  const msg=which==='tray'?$('#tlocmsg'):$('#slocmsg');
+  const address=which==='tray'?$('#ta'):$('#sa');
+  if(!navigator.geolocation){
+   msg.textContent='Location is not supported by this browser. Please enter your address manually.';
+   return;
+  }
+  btn.disabled=true;btn.textContent='Getting location…';
+  msg.textContent='Please allow location access in your browser.';
+  navigator.geolocation.getCurrentPosition(pos=>{
+   const lat=pos.coords.latitude,lon=pos.coords.longitude;
+   const link='https://www.google.com/maps?q='+lat+','+lon;
+   if(which==='tray')trayMapLink=link;else singleMapLink=link;
+   const locationText='Current location: '+link;
+   address.value=address.value.trim()?address.value.trim()+'\\n'+locationText:locationText;
+   msg.textContent='Location added successfully. Your Google Maps link will be sent on WhatsApp.';
+   btn.disabled=false;btn.textContent='📍 Update Current Location';
+  },err=>{
+   msg.textContent=err.code===1?'Location permission denied. Please allow location access or enter your address manually.':'Could not get your location. Please try again or enter your address manually.';
+   btn.disabled=false;btn.textContent='📍 Use My Current Location';
+  },{enableHighAccuracy:true,timeout:15000,maximumAge:60000});
+ }
+ $('#tloc').onclick=()=>useCurrentLocation('tray');
+ $('#sloc').onclick=()=>useCurrentLocation('single');
+
+$('#tsend').onclick=()=>{const t=Math.floor(+$('#tq').value);
+ if(!(t>=1)){$('#te').textContent='Please select at least 1 tray.';return}
+ const f=check($('#tn'),$('#tph'),$('#ta'),$('#te'));if(!f)return;
+ save({type:'Egg tray booking',qty:t+' tray'+(t>1?'s':''),name:f.name,phone:f.ph,address:f.ad});
+ go('Hello AR Eggs! I would like to book egg trays.\n\nTrays: '+t+'\nName: '+f.name+'\nMobile: '+f.ph+'\nDelivery address: '+f.ad+(a.id==='ta'?trayMapLink:singleMapLink?'\nGoogle Maps location: '+(a.id==='ta'?trayMapLink:singleMapLink):'')+'\n\nPlease confirm today’s tray price and delivery charges.')};
+
+$('#ssend').onclick=()=>{const q=Math.floor(+$('#sq').value);
+ if(!(q>=st.min)){$('#se').textContent='Minimum order is '+st.min+' eggs.';return}
+ const f=check($('#sn'),$('#sph'),$('#sa'),$('#se'));if(!f)return;
+ const total=q*st.price;
+ save({type:'Single eggs',qty:q+' eggs ('+inr(total)+')',name:f.name,phone:f.ph,address:f.ad});
+ go('Hello AR Eggs! I would like to order single eggs.\n\nQuantity: '+q+' eggs\nPrice per egg: '+inr(st.price)+'\nTotal: '+inr(total)+'\nName: '+f.name+'\nMobile: '+f.ph+'\nDelivery address: '+f.ad+(a.id==='ta'?trayMapLink:singleMapLink?'\nGoogle Maps location: '+(a.id==='ta'?trayMapLink:singleMapLink):'')+'\n\nPlease confirm delivery.')};
+
+paint();
+
+/* ---------- Admin ---------- */
+const STAT=['New','Contacted','Price confirmed','Confirmed','Out for delivery','Delivered','Cancelled'];
+let draft=Object.assign({},st),assets=null,artifact=null,unsub=null;
+function fillAdmin(){$('#ap').value=st.price;$('#am').value=st.min;$('#aimg').textContent='Tray image: '+(okUrl(draft.trayImg)?'custom':'default')+' · Single egg image: '+(okUrl(draft.eggImg)?'custom':'default')}
+async function upload(file,key){if(!file)return;if(!assets){$('#amsg').textContent='Image upload is not available for this account.';return}
+ try{const r=await assets.upload(file);draft[key]=r.url;fillAdmin();$('#amsg').textContent='Image added. Press Save & Publish to apply.'}catch(e){$('#amsg').textContent='Upload failed: '+(e&&e.message||'try a smaller image.')}}
+$('#at').onchange=e=>upload(e.target.files[0],'trayImg');
+$('#ae').onchange=e=>upload(e.target.files[0],'eggImg');
+$('#areset').onclick=()=>{draft.trayImg='';draft.eggImg='';fillAdmin();$('#amsg').textContent='Default images selected. Press Save & Publish.'};
+$('#asave').onclick=async()=>{
+ const p=parseFloat($('#ap').value),m=Math.floor(+$('#am').value);
+ if(!(p>=0)||!(m>=1)){$('#amsg').textContent='Enter a valid price and minimum quantity.';return}
+ if(!artifact){$('#amsg').textContent='Publishing is not available in this view.';return}
+ draft.price=p;draft.min=m;
+ const json=JSON.stringify({price:p,min:m,trayImg:draft.trayImg||'',eggImg:draft.eggImg||''}).replace(/</g,'\\u003c');
+ const html=SRC.replace(/(<script type="application\/json" id="state">)[\s\S]*?(<\/script>)/,(x,a,b)=>a+json+b);
+ $('#amsg').textContent='Publishing…';
+ try{await artifact.publish(html)}catch(e){$('#amsg').textContent=(e&&e.code==='conflict')?'Updated elsewhere. Page reloading.':'Could not publish: '+(e&&e.message||'error')}};
+function rows(snap){
+ const d=snap.docs.map(s=>Object.assign({id:s.id},s.data())).sort((a,b)=>String(b.created).localeCompare(String(a.created)));
+ $('#orows').innerHTML=d.map(o=>'<tr><td>'+esc(String(o.created||'').slice(0,10))+'</td><td>'+esc(o.name)+'<br><small>'+esc(o.type)+'</small></td><td><a href="tel:'+esc(o.phone)+'">'+esc(o.phone)+'</a></td><td>'+esc(o.address)+'</td><td>'+esc(o.qty)+'</td><td><select data-id="'+esc(o.id)+'">'+STAT.map(s=>'<option'+(s===o.status?' selected':'')+'>'+s+'</option>').join('')+'</select></td><td><button class="btn sm ghost" data-del="'+esc(o.id)+'">Delete</button></td></tr>').join('');
+ $('#oempty').textContent=d.length?'':'No orders yet.'}
+$('#orows').onchange=e=>{const id=e.target.dataset.id;if(id&&db)db.collection('orders').doc(id).update({status:e.target.value}).catch(()=>{})};
+$('#orows').onclick=e=>{const id=e.target.dataset.del;if(id&&db&&e.target.dataset.sure!=='1'){e.target.dataset.sure='1';e.target.textContent='Sure?';return}
+ if(id&&db)db.collection('orders').doc(id).delete().catch(()=>{})};
+$('#oadd').onclick=()=>{const n=$('#on').value.trim();if(!n)return;
+ save({type:'Added by admin',qty:$('#od').value.trim(),name:n,phone:$('#op').value.trim(),address:$('#oa').value.trim(),source:'Manual'});
+ ['on','op','oa','od'].forEach(i=>$('#'+i).value='')};
+function showAdmin(){const a=$('#admin');if(a.dataset.on!=='1')return;a.classList.remove('hid');fillAdmin()}
+async function initAdmin(){
+ try{const u=await claude.use('user');if(!u||!(await u.canEdit()))return;
+  $('#adminLink').classList.remove('hid');$('#admin').dataset.on='1';
+  db=await claude.use('db');assets=await claude.use('assets');artifact=await claude.use('artifact');
+  if(db){db.collection('orders').onSnapshot(rows,()=>{$('#oempty').textContent='Orders could not be loaded.'})}
+  if(location.hash==='#admin'){showAdmin();$('#admin').scrollIntoView()}
+  $('#adminLink').onclick=()=>{showAdmin();$('#admin').scrollIntoView()};
+ }catch(e){}}
+async function initDb(){try{if(!db)db=await claude.use('db')}catch(e){}}
+if(window.claude&&claude.use){initAdmin();initDb()}
+})();
+</script>
+</body>
+</html>
