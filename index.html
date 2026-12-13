@@ -60,28 +60,38 @@ input,textarea{width:100%;padding:11px;border:1.5px solid #ddd;border-radius:10p
 const WA='919182343815';
 const $=s=>document.querySelector(s);
 const inr=n=>'₹'+n.toLocaleString('en-IN');
-// FIXED: GitHub wale asli naam - .webp wala naam use kiya hai
+// SMART IMAGE: Har photo ke 4-5 naam try karega - seedha, .webp wala, ' wala
 const PRODUCTS=[
-{id:'egg',name:'Fresh Single Egg',price:8,unit:'Min 12 eggs • ₹8 per egg',img:'egg.jpg',emoji:'🥚',cat:1},
-{id:'tray',name:'Fresh Eggs - Full Tray',price:0,unit:'Rate on WhatsApp',img:'tray.jpg',emoji:'🥚',cat:1},
-{id:'moms1',name:"Mom's Magic - 1 Pc",price:5,unit:'1 Pc • ₹5',img:'moms.jpg.webp',emoji:'🍪',cat:1},
-{id:'momsP',name:"Mom's Magic - Packet",price:55,unit:'Full Packet • ₹55',img:'moms.jpg.webp',emoji:'🍪',cat:1},
-{id:'good1',name:'Good Day - 1 Pc',price:5,unit:'1 Pc • ₹5',img:'goodday.jpg.webp',emoji:'🍪',cat:1},
-{id:'goodP',name:'Good Day - Packet',price:55,unit:'Full Packet • ₹55',img:'goodday.jpg.webp',emoji:'🍪',cat:1},
-{id:'happy1',name:'Happy Happy - 1 Pc',price:5,unit:'1 Pc • ₹5',img:'happy.jpg.webp',emoji:'🍪',cat:1},
-{id:'happyP',name:'Happy Happy - Packet',price:55,unit:'Full Packet • ₹55',img:'happy.jpg.webp',emoji:'🍪',cat:1},
-{id:'rusk',name:'Rusk - 10₹ Pack',price:10,unit:'1 Pack • ₹10',img:'',emoji:'🍞',cat:1},
-{id:'vijaya',name:'Vijaya Gold Milk',price:40,unit:'500 ml • ₹40',img:'vijaya.jpg',emoji:'🥛',cat:2},
-{id:'dodla',name:'Dodla Milk',price:40,unit:'500 ml • ₹40',img:'dodla.jpg',emoji:'🥛',cat:2},
-{id:'tirumala',name:'Tirumala Milk',price:40,unit:'500 ml • ₹40',img:'tirumala.jpg.webp',emoji:'🥛',cat:2},
-{id:'chakra',name:'Chakra Gold Tea',price:10,unit:'1 Pc • ₹10',img:'chakra.jpg.webp',emoji:'☕',cat:2},
+{id:'egg',name:'Fresh Single Egg',price:8,unit:'Min 12 eggs • ₹8 per egg',imgs:['egg.jpg',"'egg.jpg",'egg.jpg.webp',"'egg.jpg.webp",'egg.webp'],emoji:'🥚',cat:1},
+{id:'tray',name:'Fresh Eggs - Full Tray',price:0,unit:'Rate on WhatsApp',imgs:['tray.jpg',"'tray.jpg",'tray.jpg.webp',"'tray.jpg.webp"],emoji:'🥚',cat:1},
+{id:'moms1',name:"Mom's Magic - 1 Pc",price:5,unit:'1 Pc • ₹5',imgs:['moms.jpg.webp',"'moms.jpg.webp",'moms.jpg',"'moms.jpg",'moms.webp'],emoji:'🍪',cat:1},
+{id:'momsP',name:"Mom's Magic - Packet",price:55,unit:'Full Packet • ₹55',imgs:['moms.jpg.webp',"'moms.jpg.webp",'moms.jpg',"'moms.jpg"],emoji:'🍪',cat:1},
+{id:'good1',name:'Good Day - 1 Pc',price:5,unit:'1 Pc • ₹5',imgs:['goodday.jpg.webp',"'goodday.jpg.webp",'goodday.jpg',"'goodday.jpg"],emoji:'🍪',cat:1},
+{id:'goodP',name:'Good Day - Packet',price:55,unit:'Full Packet • ₹55',imgs:['goodday.jpg.webp',"'goodday.jpg.webp",'goodday.jpg'],emoji:'🍪',cat:1},
+{id:'happy1',name:'Happy Happy - 1 Pc',price:5,unit:'1 Pc • ₹5',imgs:['happy.jpg.webp',"'happy.jpg.webp",'happy.jpg'],emoji:'🍪',cat:1},
+{id:'happyP',name:'Happy Happy - Packet',price:55,unit:'Full Packet • ₹55',imgs:['happy.jpg.webp',"'happy.jpg.webp",'happy.jpg'],emoji:'🍪',cat:1},
+{id:'rusk',name:'Rusk - 10₹ Pack',price:10,unit:'1 Pack • ₹10',imgs:[],emoji:'🍞',cat:1},
+{id:'vijaya',name:'Vijaya Gold Milk',price:40,unit:'500 ml • ₹40',imgs:['vijaya.jpg',"'vijaya.jpg",'vijaya.jpg.webp',"'vijaya.jpg.webp"],emoji:'🥛',cat:2},
+{id:'dodla',name:'Dodla Milk',price:40,unit:'500 ml • ₹40',imgs:['dodla.jpg',"'dodla.jpg",'dodla.jpg.webp'],emoji:'🥛',cat:2},
+{id:'tirumala',name:'Tirumala Milk',price:40,unit:'500 ml • ₹40',imgs:['tirumala.jpg.webp',"'tirumala.jpg.webp",'tirumala.jpg',"'tirumala.jpg"],emoji:'🥛',cat:2},
+{id:'chakra',name:'Chakra Gold Tea',price:10,unit:'1 Pc • ₹10',imgs:['chakra.jpg.webp',"'chakra.jpg.webp",'chakra.jpg',"'chakra.jpg"],emoji:'☕',cat:2},
 ];
 let cart={}; let mapLink='';
+function imgTag(p){
+  if(!p.imgs.length) return '';
+  let list = p.imgs.map(s=>encodeURI(s)).join('|');
+  return `<img src="${encodeURI(p.imgs[0])}" data-list="${list}" data-idx="0" onerror="nextImg(this)" alt="">`;
+}
+// Agar pehla naam fail hua toh dusra naam try karega
+window.nextImg=function(el){
+  let list=el.dataset.list.split('|'); let idx=parseInt(el.dataset.idx)+1;
+  if(idx>=list.length){ el.remove(); return; }
+  el.dataset.idx=idx; el.src=list[idx];
+};
 function cardHtml(p){
   let q=cart[p.id]||0;
   let btn = q===0 ? `<button class="addbtn" onclick="changeQty('${p.id}',1)">ADD</button>` : `<div class="qtybox"><button onclick="changeQty('${p.id}',-1)">−</button><span>${q}</span><button onclick="changeQty('${p.id}',1)">+</button></div>`;
-  let imgTag = p.img ? `<img src="${p.img}" onerror="this.remove()" alt="">` : '';
-  return `<div class="card"><div class="pimg">${p.emoji}${imgTag}</div><div class="addwrap" id="btn-${p.id}">${btn}</div><div class="pname">${p.name}</div><div class="punit">${p.unit}</div><div class="price">${p.id==='tray'?'₹--':inr(p.price)}</div><div style="font-size:11px;color:#0c831f">● In Stock</div></div>`;
+  return `<div class="card"><div class="pimg">${p.emoji}${imgTag(p)}</div><div class="addwrap" id="btn-${p.id}">${btn}</div><div class="pname">${p.name}</div><div class="punit">${p.unit}</div><div class="price">${p.id==='tray'?'₹--':inr(p.price)}</div><div style="font-size:11px;color:#0c831f">● In Stock</div></div>`;
 }
 function renderAll(){
   $('#grid1').innerHTML=PRODUCTS.filter(p=>p.cat===1).map(cardHtml).join('');
@@ -94,8 +104,7 @@ function changeQty(id,d){
     if(d===1){ if(cur===0) cart[id]=12; else cart[id]=cur+1; }
     else { if(cur<=12) delete cart[id]; else cart[id]=cur-1; }
   } else { let n=cur+d; if(n<=0) delete cart[id]; else cart[id]=n; }
-  let p=PRODUCTS.find(x=>x.id===id); let q=cart[id]||0;
-  let el=document.getElementById('btn-'+id);
+  let q=cart[id]||0; let el=document.getElementById('btn-'+id);
   if(el){ el.innerHTML = q===0 ? `<button class="addbtn" onclick="changeQty('${id}',1)">ADD</button>` : `<div class="qtybox"><button onclick="changeQty('${id}',-1)">−</button><span>${q}</span><button onclick="changeQty('${id}',1)">+</button></div>`; }
   updateCart();
 }
