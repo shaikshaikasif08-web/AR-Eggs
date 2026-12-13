@@ -2,149 +2,148 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>AR Eggs & More – Milk, Eggs, Biscuits Home Delivery</title>
+<title>AR Eggs & More - Home Delivery</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-*{box-sizing:border-box} body{margin:0;background:#fffdf7;color:#2b2416;font:16px/1.55 system-ui,sans-serif}
-.w{max-width:1100px;margin:0 auto;padding:0 16px}
-header{position:sticky;top:0;z-index:20;background:#fffdf7;border-bottom:1px solid #f1e4c3}
-header .w{display:flex;align-items:center;justify-content:space-between;height:60px}
-.logo{font-weight:800;font-size:22px;text-decoration:none;color:#2b2416}.logo b{color:#ff9f43}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;border-radius:999px;padding:13px 22px;font-weight:700;font-size:16px;font-family:inherit;text-decoration:none;background:linear-gradient(135deg,#ffc72c,#ff9f43);color:#2b2416}
-.btn.wa{background:#25d366;color:#fff}.btn.ghost{background:#fff;border:2px solid #ffc72c}.btn.sm{padding:8px 14px;font-size:14px}
-.hero{background:linear-gradient(160deg,#fff6cf,#fff1dc);padding:36px 0;text-align:center}
-.hero h1{font-size:clamp(30px,6vw,48px);margin:0 0 10px;line-height:1.1}.hero h1 span{color:#ff9f43}.hero p{color:#6b6350}
-section{padding:40px 0} h2{text-align:center;font-size:30px;margin:0 0 6px}.sub{text-align:center;color:#6b6350;margin:0 auto 24px;max-width:600px}
-.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
-.card{background:#fff;border:1px solid #f1e4c3;border-radius:20px;padding:16px;box-shadow:0 8px 24px rgba(255,159,67,.1)}
-.pimg{background:#fff6cf;border-radius:14px;height:190px;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:12px;font-size:70px}
+*{box-sizing:border-box} body{margin:0;background:#fff;color:#1c1c1c;font:15px/1.5 system-ui,sans-serif;padding-bottom:90px}
+.w{max-width:1100px;margin:0 auto;padding:0 12px}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #eee}
+header .w{display:flex;align-items:center;justify-content:space-between;height:58px}
+.logo{font-weight:900;font-size:22px}.logo b{color:#ff9f43}
+.hbtn{background:#fff;border:1px solid #ddd;padding:7px 12px;border-radius:999px;font-weight:700;cursor:pointer;text-decoration:none;color:#000}
+.hero{padding:16px 0 4px}.hero h1{font-size:24px;margin:0}.hero h1 span{color:#ff9f43}.hero p{color:#777;margin:4px 0;font-size:13px}
+.sec{font-size:20px;font-weight:800;margin:20px 0 12px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1000px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card{border:1px solid #eee;border-radius:14px;padding:10px;background:#fff;position:relative}
+.pimg{background:#fff8e6;border-radius:10px;height:140px;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:64px;position:relative}
 .pimg img{width:100%;height:100%;object-fit:cover}
-h3{margin:0 0 4px;font-size:20px}.price{font-size:22px;font-weight:800;color:#ff9f43}.price small{font-size:13px;color:#6b6350}
-label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
-input,textarea{width:100%;padding:11px 13px;border:1.5px solid #f1e4c3;border-radius:12px;font:inherit;background:#fff}
-.stp{display:flex;align-items:center;gap:10px;margin-top:8px}.stp button{width:40px;height:40px;border-radius:50%;border:2px solid #ffc72c;background:#fff;font-size:20px;cursor:pointer}.stp b{min-width:30px;text-align:center;font-size:18px}
-.opt{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.opt button{border:1.5px solid #ffc72c;background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;font-weight:600}.opt button.on{background:#ffc72c}
-.cartbox{background:#fff;border:2px solid #ffc72c;border-radius:20px;padding:18px;position:sticky;top:75px}
-.row{display:flex;justify-content:space-between;padding:6px 0;font-size:15px}.row.total{border-top:1px dashed #ccc;font-weight:800;font-size:18px}
-.err{color:#d6361f;font-size:14px;min-height:1em}.ok{color:green;font-size:14px}
-footer{background:#2b2416;color:#f6efdc;padding:26px 0;text-align:center} footer a{color:#ffc72c}
-@media(max-width:800px){.cartbox{position:static}}
+.addwrap{position:relative;margin-top:-18px;text-align:center;z-index:2}
+.addbtn{background:#fff;border:1.5px solid #0c831f;color:#0c831f;font-weight:800;padding:6px 0;width:110px;border-radius:8px;cursor:pointer;font-size:15px;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.qtybox{background:#0c831f;color:#fff;border-radius:8px;width:110px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:6px 10px;font-weight:800}
+.qtybox button{background:none;border:0;color:#fff;font-size:18px;font-weight:900;cursor:pointer;padding:0 4px}
+.pname{font-weight:700;font-size:14px;margin:10px 0 2px;line-height:1.3;min-height:36px}
+.punit{font-size:12px;color:#888}
+.prow{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.price{font-weight:800;font-size:16px}.price s{color:#999;font-weight:400;font-size:13px}
+.opt{display:flex;gap:6px;margin-top:8px}.opt button{border:1px solid #ffc72c;background:#fff;border-radius:999px;padding:4px 10px;font-size:12px;cursor:pointer}.opt button.on{background:#ffc72c;font-weight:700}
+#cartBar{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;background:#0c831f;color:#fff;border-radius:12px;padding:12px 16px;display:none;align-items:center;justify-content:space-between;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+#cartBar b{font-size:16px}
+#sheet{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-radius:20px 20px 0 0;max-height:85vh;overflow:auto;padding:18px;display:none;box-shadow:0 -10px 30px rgba(0,0,0,.3)}
+#overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:55;display:none}
+label{display:block;font-weight:600;font-size:13px;margin:12px 0 4px}
+input,textarea{width:100%;padding:11px;border:1.5px solid #ddd;border-radius:10px;font:inherit}
+.btn{width:100%;border:0;border-radius:10px;padding:14px;font-weight:800;font-size:16px;cursor:pointer}
+.btn.wa{background:#25d366;color:#fff}.btn.ghost{background:#fff;border:1.5px solid #ffc72c}
+.row{display:flex;justify-content:space-between;padding:5px 0}.total{border-top:1px dashed #ccc;font-weight:800;font-size:17px}
+.err{color:#d6361f;font-size:13px}.ok{color:green;font-size:13px}
 </style>
 </head>
 <body>
-<header><div class="w"><a class="logo" href="#">AR <b>Eggs</b></a><a class="btn sm" href="tel:+919182343815">📞 Call Now</a></div></header>
-<div class="hero"><div class="w"><h1>Fresh Eggs, Milk & Biscuits <span>Home Delivery!</span></h1><p>Minimum Order ₹60 • Delivery Charge ₹25 • Order on WhatsApp in 1 Minute</p><p style="background:#fff;padding:8px 14px;border-radius:999px;display:inline-block;font-weight:700">🥚 Milk ₹40 + 10₹ x 2 = ₹60 + Delivery ₹25 = ₹85 Total</p></div></div>
-
-<section><div class="w">
-<h2>Shop Now - Sab Kuch Ek Jagah</h2><p class="sub">Quantity + - karo, neeche cart me total automatic aayega.</p>
-<div style="display:grid;gap:20px;grid-template-columns:1.6fr 1fr">
+<header><div class="w"><div class="logo">AR <b>Eggs</b></div><a class="hbtn" href="tel:+919182343815">📞 Call</a></div></header>
+<div class="w"><div class="hero"><h1>Delivery in <span>30 mins</span></h1><p>📍 Vizianagaram • Minimum ₹60 • Delivery ₹25</p></div>
+<h3 class="sec">Eggs, Milk & Biscuits</h3>
 <div class="grid" id="products"></div>
+<h3 class="sec">Milk & Tea</h3>
+<div class="grid" id="products2"></div>
+<p style="text-align:center;color:#888;font-size:13px;margin:24px 0">Fresh • Fast Delivery • WhatsApp Order</p>
+</div>
 
-<div><div class="cartbox">
-<h3 style="margin:0">🛒 Your Cart</h3>
-<div id="cartItems" style="font-size:14px;color:#555;margin:8px 0">Abhi cart khaali hai. Upar se add karo.</div>
+<div id="cartBar" onclick="openCart()"><div><div style="font-size:12px;opacity:.9" id="barItems">1 item</div><b id="barTotal">₹0</b></div><div style="font-weight:800">View Cart ▶</div></div>
+<div id="overlay" onclick="closeCart()"></div>
+<div id="sheet">
+<div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">🛒 Your Cart</h3><button onclick="closeCart()" style="border:0;background:#eee;border-radius:50%;width:32px;height:32px;cursor:pointer">✕</button></div>
+<div id="cartItems" style="margin:10px 0;font-size:14px"></div>
 <div class="row"><span>Subtotal</span><span id="sub">₹0</span></div>
 <div class="row"><span>Delivery Charge</span><span>₹25</span></div>
 <div class="row total"><span>Grand Total</span><span id="grand">₹25</span></div>
-<p class="err" id="minErr">Minimum order ₹60 hona chahiye.</p>
+<p class="err" id="minErr"></p>
 <label>Your name</label><input id="cname" placeholder="Apna naam">
 <label>Mobile number</label><input id="cphone" type="tel" placeholder="10-digit number">
 <label>Delivery address</label><textarea id="caddr" rows="3" placeholder="Address likho ya location use karo"></textarea>
-<button type="button" class="btn ghost sm" id="locBtn" style="margin-top:8px;width:100%">📍 Use My Current Location</button>
-<p class="ok" id="locMsg">Location se ghar ka link WhatsApp me jayega.</p>
+<button type="button" class="btn ghost" id="locBtn" style="margin-top:8px">📍 Use My Current Location</button>
+<p class="ok" id="locMsg"></p>
 <p class="err" id="cerr"></p>
-<button type="button" class="btn wa" id="orderBtn" style="width:100%">Order on WhatsApp</button>
-<p style="font-size:12px;color:#777">WhatsApp khulega, usme poora order + location link ready hoga.</p>
-</div></div>
+<button type="button" class="btn wa" id="orderBtn">Order on WhatsApp</button>
 </div>
-</div></section>
-
-<footer><div class="w"><b>AR Eggs</b><p>📞 <a href="tel:+919182343815">9182343815</a> • 💬 WhatsApp Order</p><p style="font-size:12px;opacity:.7">© AR Eggs. Minimum ₹60 • Delivery ₹25</p></div></footer>
 
 <script>
 const WA='919182343815';
 const $=s=>document.querySelector(s);
 const inr=n=>'₹'+n.toLocaleString('en-IN');
-// PRODUCTS - Price tumhare hisaab se
 const PRODUCTS=[
-{id:'egg',name:'Fresh Single Egg',price:8,unit:'per egg',min:12,img:'egg.jpg',emoji:'🥚',desc:'Min 12 eggs • ₹8 per egg'},
-{id:'tray',name:'Fresh Eggs - Full Tray',price:0,unit:'Rate on WhatsApp',min:1,img:'tray.jpg',emoji:'🥚',desc:'Daily rate WhatsApp pe confirm hoga'},
-{id:'vijaya',name:'Vijaya Gold Milk',price:40,unit:'500ml',min:1,img:'',emoji:'🥛',desc:'Vijaya Gold • 500ml • ₹40'},
-{id:'dodla',name:'Dodla Milk',price:40,unit:'500ml',min:1,img:'',emoji:'🥛',desc:'Dodla Full Cream • 500ml • ₹40'},
-{id:'tirumala',name:'Tirumala Milk',price:40,unit:'500ml',min:1,img:'',emoji:'🥛',desc:'Tirumala Toned Milk • 500ml • ₹40'},
-{id:'moms',name:"Mom's Magic Biscuit",price:5,unit:'per pc / Packet ₹55',min:1,img:'',emoji:'🍪',desc:'1 pc ₹5 • Full Packet ₹55',hasPacket:true},
-{id:'goodday',name:'Good Day Biscuit',price:5,unit:'per pc / Packet ₹55',min:1,img:'',emoji:'🍪',desc:'1 pc ₹5 • Full Packet ₹55',hasPacket:true},
-{id:'happy',name:'Happy Happy Biscuit',price:5,unit:'per pc / Packet ₹55',min:1,img:'',emoji:'🍪',desc:'1 pc ₹5 • Full Packet ₹55',hasPacket:true},
-{id:'chakra',name:'Chakra Gold Tea',price:10,unit:'per pc',min:1,img:'',emoji:'☕',desc:'Chakra Gold Premium Tea • ₹10'},
-{id:'rusk',name:'Rusk - 10₹ Pack',price:10,unit:'per pack',min:1,img:'',emoji:'🍞',desc:'Crispy Rusk • ₹10 pack'},
+{id:'egg',name:'Fresh Single Egg',price:8,unit:'Min 12 eggs',img:'egg.jpg',emoji:'🥚',cat:1,desc:'₹8 per egg'},
+{id:'tray',name:'Fresh Eggs - Full Tray',price:0,unit:'Rate on WhatsApp',img:'tray.jpg',emoji:'🍳',cat:1,desc:'Daily rate confirm hoga'},
+{id:'moms',name:"Mom's Magic Biscuit",price:5,unit:'1 Pc / Packet',img:'',emoji:'🍪',cat:1,hasPacket:true},
+{id:'goodday',name:'Good Day Biscuit',price:5,unit:'1 Pc / Packet',img:'',emoji:'🍪',cat:1,hasPacket:true},
+{id:'happy',name:'Happy Happy Biscuit',price:5,unit:'1 Pc / Packet',img:'',emoji:'🍪',cat:1,hasPacket:true},
+{id:'rusk',name:'Rusk - 10₹ Pack',price:10,unit:'1 Pack',img:'',emoji:'🍞',cat:1},
+{id:'vijaya',name:'Vijaya Gold Milk',price:40,unit:'500 ml',img:'',emoji:'🥛',cat:2},
+{id:'dodla',name:'Dodla Milk',price:40,unit:'500 ml',img:'',emoji:'🥛',cat:2},
+{id:'tirumala',name:'Tirumala Milk',price:40,unit:'500 ml',img:'',emoji:'🥛',cat:2},
+{id:'chakra',name:'Chakra Gold Tea',price:10,unit:'1 Pc',img:'',emoji:'☕',cat:2},
 ];
-let cart={}; let mapLink='';
-let packetMode={};
-
+let cart={}; let packetMode={}; let mapLink='';
+function getPrice(p){ if(p.hasPacket && packetMode[p.id]==='packet') return 55; return p.price; }
+function cardHtml(p){
+  let q=cart[p.id]||0;
+  // FIX: jab qty 0 hai toh ADD dikhega, - 0 + nahi dikhega
+  let btn = q===0 ? `<button class="addbtn" onclick="changeQty('${p.id}',1)">ADD</button>` : `<div class="qtybox"><button onclick="changeQty('${p.id}',-1)">−</button><span>${q}</span><button onclick="changeQty('${p.id}',1)">+</button></div>`;
+  let img = p.img ? `<img src="${p.img}" onerror="this.remove()" alt="">` : p.emoji;
+  // Tray ke liye alag emoji taaki egg jaisa na lage
+  if(p.id==='tray' && !p.img) img='🍳';
+  let packet = p.hasPacket ? `<div class="opt"><button onclick="setMode('${p.id}','pc')" class="${packetMode[p.id]!=='packet'?'on':''}">1 Pc ₹5</button><button onclick="setMode('${p.id}','packet')" class="${packetMode[p.id]==='packet'?'on':''}">Packet ₹55</button></div>` : '';
+  return `<div class="card"><div class="pimg">${img}</div><div class="addwrap">${btn}</div><div class="pname">${p.name}</div><div class="punit">${p.unit}</div>${packet}<div class="prow"><span class="price">${p.id==='tray'?'₹--':inr(getPrice(p))}</span><span style="font-size:11px;color:#0c831f">● In Stock</span></div></div>`;
+}
 function render(){
-  $('#products').innerHTML=PRODUCTS.map(p=>{
-    let imgHtml = p.img ? `<img src="${p.img}" onerror="this.style.display='none';this.parentElement.innerHTML='${p.emoji}'" alt="${p.name}">` : p.emoji;
-    let packetBtn = p.hasPacket ? `<div class="opt"><button type="button" onclick="setMode('${p.id}','pc')" class="${!packetMode[p.id]?'on':''}">1 Pc - ₹5</button><button type="button" onclick="setMode('${p.id}','packet')" class="${packetMode[p.id]==='packet'?'on':''}">Packet - ₹55</button></div>` : '';
-    return `<div class="card"><div class="pimg">${imgHtml}</div><h3>${p.name}</h3><div class="price">₹${p.hasPacket ? (packetMode[p.id]==='packet'?55:5) : (p.price||'--')} <small>${p.unit}</small></div><p style="font-size:13px;color:#777;margin:6px 0">${p.desc}</p>${packetBtn}<div class="stp"><button type="button" onclick="changeQty('${p.id}',-1)">−</button><b id="q-${p.id}">${cart[p.id]||0}</b><button type="button" onclick="changeQty('${p.id}',1)">+</button><button type="button" class="btn sm" style="margin-left:auto" onclick="changeQty('${p.id}',1)">Add +</button></div></div>`;
-  }).join('');
+  $('#products').innerHTML=PRODUCTS.filter(p=>p.cat===1).map(cardHtml).join('');
+  $('#products2').innerHTML=PRODUCTS.filter(p=>p.cat===2).map(cardHtml).join('');
   updateCart();
 }
-function setMode(id,mode){ packetMode[id]=mode; render(); }
-function getPrice(p){
-  if(p.hasPacket && packetMode[p.id]==='packet') return 55;
-  if(p.id==='tray') return 0;
-  return p.price;
-}
-function changeQty(id,delta){
-  let p=PRODUCTS.find(x=>x.id===id);
-  let cur=cart[id]||0; let next=cur+delta;
+function setMode(id,m){ packetMode[id]=m; render(); }
+function changeQty(id,d){
+  let p=PRODUCTS.find(x=>x.id===id); let cur=cart[id]||0; let next=cur+d;
   if(next<0) next=0;
-  // Egg min rule: agar add kar raha hai toh seedha min se start
   if(id==='egg' && next>0 && next<12) next=12;
-  cart[id]=next; render();
+  if(next===0) delete cart[id]; else cart[id]=next;
+  render();
 }
+function totals(){ let sub=0, cnt=0; PRODUCTS.forEach(p=>{ let q=cart[p.id]||0; if(q>0){ sub+=getPrice(p)*q; cnt+=q; }}); return {sub,cnt}; }
 function updateCart(){
-  let items=[]; let sub=0;
-  PRODUCTS.forEach(p=>{
-    let q=cart[p.id]||0; if(q>0){
-      let pr=getPrice(p);
-      let line = p.id==='tray' ? `${p.name} x ${q} - Rate on WhatsApp` : `${p.name} x ${q} = ₹${pr*q}`;
-      items.push(line);
-      sub+=pr*q;
-    }
-  });
-  $('#cartItems').innerHTML = items.length ? items.map(t=>`<div>• ${t}</div>`).join('') : 'Abhi cart khaali hai. Upar se add karo.';
-  $('#sub').textContent=inr(sub);
-  $('#grand').textContent=inr(sub+25);
-  $('#minErr').textContent = sub<60 ? `Minimum order ₹60 chahiye. Abhi ₹${sub} hai, ₹${60-sub} aur add karo.` : `✅ Minimum ₹60 ho gaya! Total + Delivery = ₹${sub+25}`;
+  let {sub,cnt}=totals();
+  let bar=$('#cartBar');
+  if(cnt>0){ bar.style.display='flex'; $('#barItems').textContent=cnt+' item'+(cnt>1?'s':''); $('#barTotal').textContent=inr(sub+25); }
+  else bar.style.display='none';
+  let lines=[]; PRODUCTS.forEach(p=>{ let q=cart[p.id]||0; if(q>0) lines.push(`<div style="display:flex;justify-content:space-between;padding:4px 0"><span>${p.name} x ${q}</span><b>${p.id==='tray'?'Rate on WA':inr(getPrice(p)*q)}</b></div>`); });
+  $('#cartItems').innerHTML=lines.length?lines.join(''):'Cart khaali hai.';
+  $('#sub').textContent=inr(sub); $('#grand').textContent=inr(sub+25);
+  $('#minErr').textContent = sub<60 ? `Minimum ₹60 chahiye. Abhi ₹${sub} hai, ₹${60-sub} aur add karo.` : `✅ Minimum ho gaya! Total = ₹${sub+25}`;
   $('#minErr').style.color = sub<60 ? '#d6361f' : 'green';
-  Object.keys(cart).forEach(id=>{ let el=document.getElementById('q-'+id); if(el) el.textContent=cart[id]; });
 }
+function openCart(){ $('#sheet').style.display='block'; $('#overlay').style.display='block'; }
+function closeCart(){ $('#sheet').style.display='none'; $('#overlay').style.display='none'; }
 $('#locBtn').onclick=()=>{
-  if(!navigator.geolocation){ $('#locMsg').textContent='Device location support nahi karta.'; return; }
+  if(!navigator.geolocation){ $('#locMsg').textContent='Location support nahi hai.'; return; }
   $('#locBtn').textContent='📍 Getting location...';
   navigator.geolocation.getCurrentPosition(pos=>{
     mapLink='https://www.google.com/maps?q='+pos.coords.latitude+','+pos.coords.longitude;
     $('#caddr').value='Current Location: '+mapLink;
     $('#locMsg').textContent='✅ Location added! WhatsApp me link jayega.';
     $('#locBtn').textContent='📍 Update Current Location';
-  },()=>{ $('#locMsg').textContent='❌ Location Allow karo aur dobara try karo.'; $('#locBtn').textContent='📍 Use My Current Location'; },{enableHighAccuracy:true,timeout:15000});
+  },()=>{ $('#locMsg').textContent='❌ Location Allow karo.'; $('#locBtn').textContent='📍 Use My Current Location'; },{enableHighAccuracy:true,timeout:15000});
 };
 $('#orderBtn').onclick=()=>{
-  let name=$('#cname').value.trim();
-  let phone=$('#cphone').value.replace(/\D/g,''); if(phone.length===12&&phone.startsWith('91')) phone=phone.slice(2);
+  let name=$('#cname').value.trim(); let phone=$('#cphone').value.replace(/\D/g,''); if(phone.length===12&&phone.startsWith('91')) phone=phone.slice(2);
   let addr=$('#caddr').value.trim();
-  if(!name){ $('#cerr').textContent='Naam likho bhai.'; return; }
-  if(!/^[6-9]\d{9}$/.test(phone)){ $('#cerr').textContent='Sahi 10-digit mobile number daalo.'; return; }
-  let sub=0; let lines=[];
-  PRODUCTS.forEach(p=>{ let q=cart[p.id]||0; if(q>0){ let pr=getPrice(p); sub+=pr*q; lines.push(`• ${p.name} x ${q} = ${p.id==='tray'?'Rate on WhatsApp':'₹'+(pr*q)}`); }});
-  if(lines.length===0){ $('#cerr').textContent='Cart khaali hai, kuch add karo.'; return; }
-  if(sub<60){ $('#cerr').textContent=`Minimum order ₹60 chahiye. Abhi ₹${sub} hai.`; return; }
-  if(!mapLink && addr.length<8){ $('#cerr').textContent='Address likho ya Use My Current Location dabao.'; return; }
+  if(!name){ $('#cerr').textContent='Naam likho.'; return; }
+  if(!/^[6-9]\d{9}$/.test(phone)){ $('#cerr').textContent='Sahi 10-digit number daalo.'; return; }
+  let {sub}=totals(); if(sub<60){ $('#cerr').textContent=`Minimum ₹60 chahiye. Abhi ₹${sub} hai.`; return; }
+  if(!mapLink && addr.length<8){ $('#cerr').textContent='Address likho ya Location use karo.'; return; }
   $('#cerr').textContent='';
-  let msg=`🛒 *NEW ORDER - AR Eggs*\n\n👤 Name: ${name}\n📞 Mobile: ${phone}\n\n${lines.join('\n')}\n\nSubtotal: ₹${sub}\nDelivery Charge: ₹25\n*Grand Total: ₹${sub+25}*\n\n🏠 Address: ${addr}\n`;
-  if(mapLink) msg+=`📍 *Delivery Location (Click to Navigate):*\n${mapLink}\n`;
-  msg+=`\nPlease confirm order.`;
+  let lines=[]; PRODUCTS.forEach(p=>{ let q=cart[p.id]||0; if(q>0) lines.push(`• ${p.name} x ${q} = ${p.id==='tray'?'Rate on WhatsApp':'₹'+(getPrice(p)*q)}`); });
+  let msg=`🛒 *NEW ORDER - AR Eggs*\n\n👤 Name: ${name}\n📞 Mobile: ${phone}\n\n${lines.join('\n')}\n\nSubtotal: ₹${sub}\nDelivery: ₹25\n*Grand Total: ₹${sub+25}*\n\n🏠 Address: ${addr}\n`;
+  if(mapLink) msg+=`📍 *Location (Click to Navigate):*\n${mapLink}\n`;
   window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),'_blank');
 };
 render();
