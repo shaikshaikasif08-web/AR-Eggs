@@ -17,7 +17,7 @@ header .w{display:flex;align-items:center;justify-content:space-between;height:5
 @media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}}
 @media(min-width:1000px){.grid{grid-template-columns:repeat(4,1fr)}}
 .card{border:1px solid #eee;border-radius:14px;padding:10px;background:#fff;position:relative}
-.pimg{background:#fff8e6;border-radius:10px;height:140px;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:64px;position:relative}
+.pimg{background:#fff8e6;border-radius:10px;height:140px;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:64px}
 .pimg img{width:100%;height:100%;object-fit:cover}
 .addwrap{position:relative;margin-top:-18px;text-align:center;z-index:2}
 .addbtn{background:#fff;border:1.5px solid #0c831f;color:#0c831f;font-weight:800;padding:6px 0;width:110px;border-radius:8px;cursor:pointer;font-size:15px;box-shadow:0 2px 8px rgba(0,0,0,.1)}
@@ -25,11 +25,10 @@ header .w{display:flex;align-items:center;justify-content:space-between;height:5
 .qtybox button{background:none;border:0;color:#fff;font-size:18px;font-weight:900;cursor:pointer;padding:0 4px}
 .pname{font-weight:700;font-size:14px;margin:10px 0 2px;line-height:1.3;min-height:36px}
 .punit{font-size:12px;color:#888}
-.prow{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
-.price{font-weight:800;font-size:16px}.price s{color:#999;font-weight:400;font-size:13px}
 .opt{display:flex;gap:6px;margin-top:8px}.opt button{border:1px solid #ffc72c;background:#fff;border-radius:999px;padding:4px 10px;font-size:12px;cursor:pointer}.opt button.on{background:#ffc72c;font-weight:700}
+.prow{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.price{font-weight:800;font-size:16px}
 #cartBar{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;background:#0c831f;color:#fff;border-radius:12px;padding:12px 16px;display:none;align-items:center;justify-content:space-between;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.25)}
-#cartBar b{font-size:16px}
 #sheet{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-radius:20px 20px 0 0;max-height:85vh;overflow:auto;padding:18px;display:none;box-shadow:0 -10px 30px rgba(0,0,0,.3)}
 #overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:55;display:none}
 label{display:block;font-weight:600;font-size:13px;margin:12px 0 4px}
@@ -47,7 +46,6 @@ input,textarea{width:100%;padding:11px;border:1.5px solid #ddd;border-radius:10p
 <div class="grid" id="products"></div>
 <h3 class="sec">Milk & Tea</h3>
 <div class="grid" id="products2"></div>
-<p style="text-align:center;color:#888;font-size:13px;margin:24px 0">Fresh • Fast Delivery • WhatsApp Order</p>
 </div>
 
 <div id="cartBar" onclick="openCart()"><div><div style="font-size:12px;opacity:.9" id="barItems">1 item</div><b id="barTotal">₹0</b></div><div style="font-weight:800">View Cart ▶</div></div>
@@ -73,26 +71,23 @@ const WA='919182343815';
 const $=s=>document.querySelector(s);
 const inr=n=>'₹'+n.toLocaleString('en-IN');
 const PRODUCTS=[
-{id:'egg',name:'Fresh Single Egg',price:8,unit:'Min 12 eggs',img:'egg.jpg',emoji:'🥚',cat:1,desc:'₹8 per egg'},
-{id:'tray',name:'Fresh Eggs - Full Tray',price:0,unit:'Rate on WhatsApp',img:'tray.jpg',emoji:'🍳',cat:1,desc:'Daily rate confirm hoga'},
-{id:'moms',name:"Mom's Magic Biscuit",price:5,unit:'1 Pc / Packet',img:'',emoji:'🍪',cat:1,hasPacket:true},
-{id:'goodday',name:'Good Day Biscuit',price:5,unit:'1 Pc / Packet',img:'',emoji:'🍪',cat:1,hasPacket:true},
-{id:'happy',name:'Happy Happy Biscuit',price:5,unit:'1 Pc / Packet',img:'',emoji:'🍪',cat:1,hasPacket:true},
-{id:'rusk',name:'Rusk - 10₹ Pack',price:10,unit:'1 Pack',img:'',emoji:'🍞',cat:1},
-{id:'vijaya',name:'Vijaya Gold Milk',price:40,unit:'500 ml',img:'',emoji:'🥛',cat:2},
-{id:'dodla',name:'Dodla Milk',price:40,unit:'500 ml',img:'',emoji:'🥛',cat:2},
-{id:'tirumala',name:'Tirumala Milk',price:40,unit:'500 ml',img:'',emoji:'🥛',cat:2},
-{id:'chakra',name:'Chakra Gold Tea',price:10,unit:'1 Pc',img:'',emoji:'☕',cat:2},
+{id:'egg',name:'Fresh Single Egg',price:8,unit:'Min 12 eggs • ₹8 per egg',img:'egg.jpg',emoji:'🥚',cat:1},
+{id:'tray',name:'Fresh Eggs - Full Tray',price:0,unit:'Rate on WhatsApp',img:'tray.jpg',emoji:'🍳',cat:1},
+{id:'moms',name:"Mom's Magic Biscuit",price:5,unit:'1 Pc / Packet',img:'moms.jpg',emoji:'🍪',cat:1,hasPacket:true},
+{id:'goodday',name:'Good Day Biscuit',price:5,unit:'1 Pc / Packet',img:'goodday.jpg',emoji:'🍪',cat:1,hasPacket:true},
+{id:'happy',name:'Happy Happy Biscuit',price:5,unit:'1 Pc / Packet',img:'happy.jpg',emoji:'🍪',cat:1,hasPacket:true},
+{id:'rusk',name:'Rusk - 10₹ Pack',price:10,unit:'1 Pack • ₹10',img:'',emoji:'🍞',cat:1},
+{id:'vijaya',name:'Vijaya Gold Milk',price:40,unit:'500 ml • ₹40',img:'vijaya.jpg',emoji:'🥛',cat:2},
+{id:'dodla',name:'Dodla Milk',price:40,unit:'500 ml • ₹40',img:'dodla.jpg',emoji:'🥛',cat:2},
+{id:'tirumala',name:'Tirumala Milk',price:40,unit:'500 ml • ₹40',img:'tirumala.jpg',emoji:'🥛',cat:2},
+{id:'chakra',name:'Chakra Gold Tea',price:10,unit:'1 Pc • ₹10',img:'chakra.jpg',emoji:'☕',cat:2},
 ];
 let cart={}; let packetMode={}; let mapLink='';
 function getPrice(p){ if(p.hasPacket && packetMode[p.id]==='packet') return 55; return p.price; }
 function cardHtml(p){
   let q=cart[p.id]||0;
-  // FIX: jab qty 0 hai toh ADD dikhega, - 0 + nahi dikhega
   let btn = q===0 ? `<button class="addbtn" onclick="changeQty('${p.id}',1)">ADD</button>` : `<div class="qtybox"><button onclick="changeQty('${p.id}',-1)">−</button><span>${q}</span><button onclick="changeQty('${p.id}',1)">+</button></div>`;
-  let img = p.img ? `<img src="${p.img}" onerror="this.remove()" alt="">` : p.emoji;
-  // Tray ke liye alag emoji taaki egg jaisa na lage
-  if(p.id==='tray' && !p.img) img='🍳';
+  let img = p.img ? `<img src="${p.img}" onerror="this.style.display='none';this.parentElement.innerHTML='${p.emoji}'" alt="">` : p.emoji;
   let packet = p.hasPacket ? `<div class="opt"><button onclick="setMode('${p.id}','pc')" class="${packetMode[p.id]!=='packet'?'on':''}">1 Pc ₹5</button><button onclick="setMode('${p.id}','packet')" class="${packetMode[p.id]==='packet'?'on':''}">Packet ₹55</button></div>` : '';
   return `<div class="card"><div class="pimg">${img}</div><div class="addwrap">${btn}</div><div class="pname">${p.name}</div><div class="punit">${p.unit}</div>${packet}<div class="prow"><span class="price">${p.id==='tray'?'₹--':inr(getPrice(p))}</span><span style="font-size:11px;color:#0c831f">● In Stock</span></div></div>`;
 }
@@ -102,14 +97,25 @@ function render(){
   updateCart();
 }
 function setMode(id,m){ packetMode[id]=m; render(); }
+
+// FIXED EGG MINUS LOGIC
 function changeQty(id,d){
-  let p=PRODUCTS.find(x=>x.id===id); let cur=cart[id]||0; let next=cur+d;
-  if(next<0) next=0;
-  if(id==='egg' && next>0 && next<12) next=12;
-  if(next===0) delete cart[id]; else cart[id]=next;
+  let cur=cart[id]||0;
+  if(id==='egg'){
+    if(d===1){
+      if(cur===0) cart[id]=12; // ADD dabaya toh seedha 12
+      else cart[id]=cur+1; // + dabaya toh 13,14...
+    } else {
+      if(cur<=12) delete cart[id]; // 12 pe - dabaya toh cart se bahar, ADD wapas
+      else cart[id]=cur-1;
+    }
+  } else {
+    let next=cur+d;
+    if(next<=0) delete cart[id]; else cart[id]=next;
+  }
   render();
 }
-function totals(){ let sub=0, cnt=0; PRODUCTS.forEach(p=>{ let q=cart[p.id]||0; if(q>0){ sub+=getPrice(p)*q; cnt+=q; }}); return {sub,cnt}; }
+function totals(){ let sub=0,cnt=0; PRODUCTS.forEach(p=>{ let q=cart[p.id]||0; if(q>0){ sub+=getPrice(p)*q; cnt+=q; }}); return {sub,cnt}; }
 function updateCart(){
   let {sub,cnt}=totals();
   let bar=$('#cartBar');
@@ -118,7 +124,7 @@ function updateCart(){
   let lines=[]; PRODUCTS.forEach(p=>{ let q=cart[p.id]||0; if(q>0) lines.push(`<div style="display:flex;justify-content:space-between;padding:4px 0"><span>${p.name} x ${q}</span><b>${p.id==='tray'?'Rate on WA':inr(getPrice(p)*q)}</b></div>`); });
   $('#cartItems').innerHTML=lines.length?lines.join(''):'Cart khaali hai.';
   $('#sub').textContent=inr(sub); $('#grand').textContent=inr(sub+25);
-  $('#minErr').textContent = sub<60 ? `Minimum ₹60 chahiye. Abhi ₹${sub} hai, ₹${60-sub} aur add karo.` : `✅ Minimum ho gaya! Total = ₹${sub+25}`;
+  $('#minErr').textContent = sub<60 ? `Minimum ₹60 chahiye. Abhi ₹${sub} hai.` : `✅ Minimum ho gaya! Total = ₹${sub+25}`;
   $('#minErr').style.color = sub<60 ? '#d6361f' : 'green';
 }
 function openCart(){ $('#sheet').style.display='block'; $('#overlay').style.display='block'; }
